@@ -1,0 +1,13 @@
+RewriteEngine On
+
+RewriteCond %{SCRIPT_FILENAME} !-d
+RewriteCond %{SCRIPT_FILENAME} !-f
+RewriteCond %{SCRIPT_FILENAME} !-l
+RewriteRule ^(.*)$ index.php?pag=$1 [QSA,L]
+
+#Se ocorrer o erro 403, redirecione o usuário para o caminho:
+
+ErrorDocument 403 https://www.google.com
+
+#Bloquear a opção de listar os arquivos do diretório.
+Options -Indexes
